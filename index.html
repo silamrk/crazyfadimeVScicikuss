@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>crazy_fadime vs cicikuss - SmackDown</title>
 <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
 <style>
@@ -12,119 +12,144 @@
     -webkit-user-select: none;
     touch-action: manipulation;
   }
-  body {
+  html, body {
     margin: 0;
     padding: 0;
+    width: 100%;
+    height: 100dvh;
     background: #0d0f1a;
     color: #fff;
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     overflow: hidden;
+  }
+  body {
     display: flex;
     flex-direction: column;
-    height: 100dvh;
+    padding-bottom: env(safe-area-inset-bottom);
   }
+
+  /* Dikey Ekran Uyarısı */
+  #rotate-warning {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #090d16;
+    z-index: 999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+  }
+  #rotate-warning .phone-icon {
+    font-size: 3.5rem;
+    margin-bottom: 14px;
+    animation: tilt 1.4s infinite ease-in-out;
+  }
+  @keyframes tilt {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-90deg); }
+  }
+  @media screen and (orientation: portrait) and (max-width: 900px) {
+    #rotate-warning {
+      display: flex;
+    }
+  }
+
+  /* Lobi */
   #lobby {
-    position: absolute;
+    position: fixed;
     inset: 0;
     background: radial-gradient(circle at top, #1e2749 0%, #0b0d17 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 12px 20px;
     z-index: 20;
     text-align: center;
   }
   .title {
-    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    font-size: clamp(1.3rem, 3.8vw, 2.2rem);
     font-weight: 900;
     letter-spacing: 1px;
     background: linear-gradient(90deg, #38bdf8, #facc15, #fb7185);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    margin-bottom: 6px;
-    text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    margin-bottom: 4px;
   }
   .subtitle {
     color: #94a3b8;
-    font-size: 0.95rem;
-    margin-bottom: 22px;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
   }
   .card-grid {
     display: flex;
-    gap: 14px;
+    gap: 12px;
     width: 100%;
-    max-width: 440px;
-    margin-bottom: 18px;
+    max-width: 480px;
+    margin-bottom: 12px;
   }
   .char-card {
     flex: 1;
     background: rgba(255,255,255,0.06);
     border: 2px solid rgba(255,255,255,0.12);
-    border-radius: 16px;
-    padding: 14px 10px;
+    border-radius: 14px;
+    padding: 10px 8px;
     cursor: pointer;
     transition: transform 0.15s, border-color 0.15s, background 0.15s;
   }
   .char-card.selected.hamsi {
     border-color: #38bdf8;
-    background: rgba(56, 189, 248, 0.18);
-    transform: translateY(-3px);
+    background: rgba(56, 189, 248, 0.2);
   }
   .char-card.selected.papagan {
     border-color: #facc15;
-    background: rgba(250, 204, 21, 0.18);
-    transform: translateY(-3px);
+    background: rgba(250, 204, 21, 0.2);
   }
-  .char-icon {
-    font-size: 2.5rem;
-    margin-bottom: 6px;
-  }
-  .char-name {
-    font-weight: 800;
-    font-size: 1.05rem;
-    margin-bottom: 4px;
-  }
-  .char-desc {
-    font-size: 0.78rem;
-    color: #cbd5e1;
+  .char-icon { font-size: 1.8rem; }
+  .char-name { font-weight: 800; font-size: 0.95rem; }
+  .char-desc { font-size: 0.72rem; color: #cbd5e1; }
+
+  .lobby-actions {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 480px;
   }
   .btn {
-    width: 100%;
-    max-width: 440px;
-    padding: 14px 18px;
+    flex: 1;
+    padding: 11px 14px;
     border: none;
-    border-radius: 12px;
-    font-size: 1rem;
+    border-radius: 11px;
+    font-size: 0.9rem;
     font-weight: 800;
     cursor: pointer;
-    margin-bottom: 10px;
-    transition: transform 0.1s, opacity 0.15s;
   }
   .btn:active { transform: scale(0.97); }
   .btn-primary {
     background: linear-gradient(135deg, #2563eb, #06b6d4);
     color: #fff;
-    box-shadow: 0 4px 15px rgba(37,99,235,0.4);
   }
   .btn-secondary {
-    background: rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.12);
     color: #e2e8f0;
-    border: 1px solid rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.2);
   }
   .btn-share {
     background: #16a34a;
     color: #fff;
-    margin-top: 8px;
+    margin-top: 6px;
+    width: 100%;
   }
   #room-box {
     display: none;
     width: 100%;
-    max-width: 440px;
-    background: rgba(15, 23, 42, 0.9);
+    max-width: 480px;
+    background: rgba(15, 23, 42, 0.95);
     border: 1px solid #334155;
-    border-radius: 14px;
-    padding: 14px;
+    border-radius: 12px;
+    padding: 10px;
     margin-top: 8px;
   }
   .room-link {
@@ -132,59 +157,56 @@
     background: #020617;
     color: #38bdf8;
     border: 1px solid #1e293b;
-    padding: 8px 10px;
+    padding: 6px 8px;
     border-radius: 8px;
-    font-size: 0.8rem;
-    margin-top: 6px;
+    font-size: 0.75rem;
+    margin-top: 4px;
     text-align: center;
   }
   #status-text {
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     color: #fbbf24;
-    margin-top: 8px;
-    min-height: 20px;
+    margin-top: 6px;
   }
 
-  /* Game HUD & Canvas */
+  /* Oyun Alanı */
   #game-container {
     position: relative;
     flex: 1;
     width: 100%;
-    display: flex;
-    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
   }
   #hud {
     position: absolute;
-    top: 8px;
-    left: 10px;
-    right: 10px;
+    top: 6px;
+    left: 14px;
+    right: 14px;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 10px;
+    gap: 12px;
     z-index: 5;
     pointer-events: none;
   }
   .player-hud {
     flex: 1;
-    max-width: 42%;
+    max-width: 38%;
   }
-  .player-hud.right {
-    text-align: right;
-  }
+  .player-hud.right { text-align: right; }
   .hud-name {
     font-weight: 900;
-    font-size: 0.9rem;
+    font-size: 0.82rem;
     text-shadow: 0 2px 4px #000;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
   .bar-wrap {
-    height: 14px;
-    background: rgba(0,0,0,0.65);
+    height: 11px;
+    background: rgba(0,0,0,0.7);
     border: 1.5px solid rgba(255,255,255,0.25);
-    border-radius: 8px;
+    border-radius: 6px;
     overflow: hidden;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
   .hp-fill {
     height: 100%;
@@ -194,9 +216,9 @@
   .hp-hamsi { background: linear-gradient(90deg, #0284c7, #38bdf8); }
   .hp-papagan { background: linear-gradient(90deg, #eab308, #fef08a); }
   .ulti-wrap {
-    height: 8px;
-    background: rgba(0,0,0,0.65);
-    border-radius: 6px;
+    height: 6px;
+    background: rgba(0,0,0,0.7);
+    border-radius: 5px;
     overflow: hidden;
   }
   .ulti-fill {
@@ -210,22 +232,20 @@
     background: linear-gradient(90deg, #facc15, #f43f5e);
   }
   .round-box {
-    background: rgba(15, 23, 42, 0.85);
+    background: rgba(15, 23, 42, 0.88);
     border: 1.5px solid #475569;
-    border-radius: 10px;
-    padding: 4px 10px;
+    border-radius: 8px;
+    padding: 3px 12px;
     text-align: center;
-    min-width: 82px;
   }
   .round-score {
-    font-size: 1.1rem;
+    font-size: 0.95rem;
     font-weight: 900;
     color: #facc15;
   }
   .round-label {
-    font-size: 0.65rem;
+    font-size: 0.6rem;
     color: #cbd5e1;
-    text-transform: uppercase;
   }
 
   canvas {
@@ -234,30 +254,33 @@
     display: block;
   }
 
-  /* Touch Controls */
+  /* Ekran Üstü Şeffaf Oyun Tuşları */
   #controls {
-    height: 120px;
-    background: #0b0e17;
-    border-top: 1px solid #1e293b;
+    position: absolute;
+    bottom: 12px;
+    left: 16px;
+    right: 16px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding: 10px 16px;
+    align-items: flex-end;
     z-index: 10;
+    pointer-events: none;
   }
   .ctrl-group {
     display: flex;
     gap: 10px;
     align-items: center;
+    pointer-events: auto;
   }
   .ctrl-btn {
-    width: 58px;
-    height: 58px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
-    border: 2px solid rgba(255,255,255,0.2);
-    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(255,255,255,0.3);
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
     color: #fff;
-    font-size: 1.35rem;
+    font-size: 1.2rem;
     font-weight: 900;
     display: flex;
     align-items: center;
@@ -265,23 +288,23 @@
     cursor: pointer;
   }
   .ctrl-btn:active, .ctrl-btn.active {
-    background: rgba(56, 189, 248, 0.35);
+    background: rgba(56, 189, 248, 0.45);
     border-color: #38bdf8;
-    transform: scale(0.93);
+    transform: scale(0.92);
   }
   .btn-atk {
-    width: 64px;
-    height: 64px;
-    background: rgba(239, 68, 68, 0.25);
+    width: 58px;
+    height: 58px;
+    background: rgba(239, 68, 68, 0.45);
     border-color: #ef4444;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
   }
   .btn-ulti {
-    width: 72px;
-    height: 72px;
-    background: rgba(100, 116, 139, 0.2);
-    border-color: #64748b;
-    font-size: 0.82rem;
+    width: 64px;
+    height: 64px;
+    background: rgba(71, 85, 105, 0.45);
+    border-color: #94a3b8;
+    font-size: 0.76rem;
     text-align: center;
     line-height: 1.1;
   }
@@ -292,35 +315,101 @@
     animation: pulse 0.8s infinite alternate;
   }
   @keyframes pulse {
-    from { transform: scale(1); box-shadow: 0 0 8px #facc15; }
-    to { transform: scale(1.06); box-shadow: 0 0 20px #f97316; }
+    from { transform: scale(1); }
+    to { transform: scale(1.07); }
+  }
+
+  /* Hazırım Ekranı ve Geri Sayım */
+  #ready-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(9, 13, 22, 0.78);
+    backdrop-filter: blur(4px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 16;
+    text-align: center;
+    padding: 16px;
+  }
+  .ready-cards {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 14px;
+  }
+  .ready-pill {
+    background: rgba(30, 41, 59, 0.9);
+    border: 2px solid #475569;
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 800;
+  }
+  .ready-pill.ok {
+    border-color: #22c55e;
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+  }
+  #btn-ready {
+    max-width: 240px;
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    color: #fff;
+    font-size: 1.05rem;
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.45);
+  }
+  #btn-ready:disabled {
+    background: #334155;
+    color: #94a3b8;
+    box-shadow: none;
+  }
+
+  #countdown-text {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    font-weight: 900;
+    color: #facc15;
+    text-shadow: 0 4px 25px rgba(0,0,0,0.9), 0 0 20px #ea580c;
+    z-index: 17;
+    pointer-events: none;
+    display: none;
   }
 
   #banner {
     position: absolute;
-    top: 36%;
+    top: 44%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background: rgba(15, 23, 42, 0.92);
+    background: rgba(15, 23, 42, 0.94);
     border: 2px solid #facc15;
-    padding: 16px 26px;
-    border-radius: 16px;
+    padding: 14px 24px;
+    border-radius: 14px;
     text-align: center;
-    z-index: 15;
+    z-index: 18;
     display: none;
   }
   #banner h2 {
-    margin: 0 0 8px 0;
+    margin: 0 0 6px 0;
     color: #facc15;
-    font-size: 1.5rem;
+    font-size: 1.3rem;
   }
   #banner p {
-    margin: 0 0 12px 0;
+    margin: 0 0 10px 0;
     color: #e2e8f0;
+    font-size: 0.9rem;
   }
 </style>
 </head>
 <body>
+
+<div id="rotate-warning">
+  <div class="phone-icon">📱</div>
+  <h2 style="color:#facc15; margin:0 0 8px 0;">Telefonu Yan Çevir!</h2>
+  <p style="color:#cbd5e1; margin:0; font-size:0.95rem;">SmackDown ringinin ekrana tam sığması için telefonu yatay tut knk 🔄</p>
+</div>
 
 <div id="lobby">
   <div class="title">crazy_fadime vs cicikuss</div>
@@ -339,14 +428,15 @@
     </div>
   </div>
 
-  <button class="btn btn-primary" id="btn-create" onclick="createRoom()">🔗 Oda Kur & Link Paylaş (2 Telefon)</button>
-  <button class="btn btn-secondary" id="btn-join-direct" style="display:none;" onclick="joinFromUrl()">⚡ Odaya Katıl</button>
-  <button class="btn btn-secondary" onclick="startBotMode()">🤖 Tek Başıma Test Et (Bota Karşı)</button>
+  <div class="lobby-actions">
+    <button class="btn btn-primary" id="btn-create" onclick="createRoom()">🔗 Oda Kur & Link At</button>
+    <button class="btn btn-primary" id="btn-join-direct" style="display:none;" onclick="joinFromUrl()">⚡ Odaya Katıl</button>
+    <button class="btn btn-secondary" onclick="startBotMode()">🤖 Tek Başıma Test</button>
+  </div>
 
   <div id="room-box">
-    <div style="font-size:0.85rem; color:#cbd5e1;">Bu linki arkadaşına WhatsApp'tan at:</div>
     <input type="text" id="share-url" class="room-link" readonly onclick="this.select()">
-    <button class="btn btn-share" onclick="copyShareLink()">📋 Linki Kopyala / Paylaş</button>
+    <button class="btn btn-share" onclick="copyShareLink()">📋 Linki Kopyala / WhatsApp'tan Gönder</button>
   </div>
 
   <div id="status-text"></div>
@@ -355,7 +445,7 @@
 <div id="game-container">
   <div id="hud">
     <div class="player-hud">
-      <div class="hud-name" id="name-p1">crazy_fadime</div>
+      <div class="hud-name">crazy_fadime</div>
       <div class="bar-wrap"><div class="hp-fill hp-hamsi" id="hp-p1"></div></div>
       <div class="ulti-wrap"><div class="ulti-fill" id="ulti-p1"></div></div>
     </div>
@@ -366,11 +456,22 @@
     </div>
 
     <div class="player-hud right">
-      <div class="hud-name" id="name-p2">cicikuss</div>
+      <div class="hud-name">cicikuss</div>
       <div class="bar-wrap"><div class="hp-fill hp-papagan" id="hp-p2"></div></div>
       <div class="ulti-wrap"><div class="ulti-fill" id="ulti-p2"></div></div>
     </div>
   </div>
+
+  <div id="ready-overlay">
+    <h2 style="color:#facc15; margin:0 0 10px 0; font-size:1.25rem;">RİNG HAZIR! BAŞLAMAK İÇİN ONAYLA</h2>
+    <div class="ready-cards">
+      <div class="ready-pill" id="pill-hamsi">🐟 crazy_fadime: Bekleniyor...</div>
+      <div class="ready-pill" id="pill-papagan">🦜 cicikuss: Bekleniyor...</div>
+    </div>
+    <button class="btn" id="btn-ready" onclick="clickReady()">✅ HAZIRIM!</button>
+  </div>
+
+  <div id="countdown-text">3</div>
 
   <div id="banner">
     <h2 id="banner-title">RAUNT BİTTİ!</h2>
@@ -394,12 +495,10 @@
 </div>
 
 <script>
-// --- SES MOTORU (Web Audio API) ---
+// --- SES MOTORU ---
 let audioCtx = null;
 function initAudio() {
-  if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  }
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   if (audioCtx.state === 'suspended') audioCtx.resume();
 }
 
@@ -411,7 +510,21 @@ function playSound(type) {
   osc.connect(gain);
   gain.connect(audioCtx.destination);
 
-  if (type === 'hit') {
+  if (type === 'beep') {
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(520, now);
+    gain.gain.setValueAtTime(0.25, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
+    osc.start(now);
+    osc.stop(now + 0.14);
+  } else if (type === 'go') {
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(880, now);
+    gain.gain.setValueAtTime(0.32, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+    osc.start(now);
+    osc.stop(now + 0.28);
+  } else if (type === 'hit') {
     osc.type = 'triangle';
     osc.frequency.setValueAtTime(190, now);
     osc.frequency.exponentialRampToValueAtTime(55, now + 0.14);
@@ -428,7 +541,6 @@ function playSound(type) {
     osc.start(now);
     osc.stop(now + 0.15);
   } else if (type === 'ula') {
-    // Hamsi Kuyruk Kamçısı + Ula Ula efekti
     [0, 0.14, 0.28].forEach((offset, idx) => {
       const o = audioCtx.createOscillator();
       const g = audioCtx.createGain();
@@ -443,7 +555,6 @@ function playSound(type) {
       o.stop(now + offset + 0.12);
     });
   } else if (type === 'screech') {
-    // Sultan Papağanı Çığlığı
     osc.type = 'square';
     osc.frequency.setValueAtTime(1350, now);
     osc.frequency.linearRampToValueAtTime(2100, now + 0.12);
@@ -464,12 +575,15 @@ function playSound(type) {
   }
 }
 
-// --- OYUN DURUMU VE AĞ BAĞLANTISI ---
+// --- AĞ BAĞLANTISI VE HAZIR DURUMU ---
 let myChar = 'hamsi';
-let mode = 'idle'; // 'host', 'guest', 'bot'
+let mode = 'idle';
 let peer = null;
 let conn = null;
 let roomIdFromUrl = new URLSearchParams(window.location.search).get('oda');
+
+let readyState = { hamsi: false, papagan: false };
+let gamePhase = 'lobby'; // 'lobby', 'ready_wait', 'countdown', 'fighting', 'round_end'
 
 if (roomIdFromUrl) {
   document.getElementById('btn-create').style.display = 'none';
@@ -507,9 +621,7 @@ function createRoom() {
     setupConnection();
   });
 
-  peer.on('error', (err) => {
-    setStatus('Bağlantı hatası: ' + err.type);
-  });
+  peer.on('error', (err) => setStatus('Bağlantı hatası: ' + err.type));
 }
 
 function joinFromUrl() {
@@ -523,29 +635,32 @@ function joinFromUrl() {
     setupConnection();
   });
 
-  peer.on('error', (err) => {
-    setStatus('Odaya bağlanılamadı: ' + err.type);
-  });
+  peer.on('error', (err) => setStatus('Odaya bağlanılamadı: ' + err.type));
 }
 
 function setupConnection() {
   conn.on('open', () => {
     setStatus('Bağlandı! Ring açılıyor...');
     conn.send({ type: 'hello', char: myChar });
-    if (mode === 'host') {
-      startMatch();
-    }
+    if (mode === 'host') enterReadyScreen();
   });
 
   conn.on('data', (data) => {
-    if (data.type === 'hello') {
-      if (mode === 'host') {
-        const guestChar = data.char === myChar ? (myChar === 'hamsi' ? 'papagan' : 'hamsi') : data.char;
-        conn.send({ type: 'assign', hostChar: myChar, guestChar });
-      }
+    if (data.type === 'hello' && mode === 'host') {
+      const guestChar = data.char === myChar ? (myChar === 'hamsi' ? 'papagan' : 'hamsi') : data.char;
+      conn.send({ type: 'assign', hostChar: myChar, guestChar });
     } else if (data.type === 'assign') {
       myChar = data.guestChar;
-      startMatch();
+      enterReadyScreen();
+    } else if (data.type === 'ready' && mode === 'host') {
+      readyState[data.char] = true;
+      syncReadyUI();
+      checkBothReady();
+    } else if (data.type === 'ready_sync' && mode === 'guest') {
+      readyState = data.readyState;
+      updateReadyPills();
+    } else if (data.type === 'start_countdown' && mode === 'guest') {
+      runCountdown(false);
     } else if (data.type === 'input' && mode === 'host') {
       remoteInputs = data.inputs;
     } else if (data.type === 'state' && mode === 'guest') {
@@ -569,27 +684,130 @@ function copyShareLink() {
 function startBotMode() {
   initAudio();
   mode = 'bot';
-  startMatch();
+  enterReadyScreen();
+}
+
+function enterReadyScreen() {
+  document.getElementById('lobby').style.display = 'none';
+  resizeCanvas();
+  scores = { hamsi: 0, papagan: 0 };
+  roundNum = 1;
+  isOvertime = false;
+  matchOver = false;
+  resetPositionsOnly();
+
+  readyState = { hamsi: false, papagan: false };
+  if (mode === 'bot') {
+    const botChar = myChar === 'hamsi' ? 'papagan' : 'hamsi';
+    readyState[botChar] = true;
+  }
+
+  gamePhase = 'ready_wait';
+  document.getElementById('ready-overlay').style.display = 'flex';
+  const btn = document.getElementById('btn-ready');
+  btn.disabled = false;
+  btn.innerText = '✅ HAZIRIM!';
+  updateReadyPills();
+  requestAnimationFrame(gameLoop);
+}
+
+function clickReady() {
+  initAudio();
+  readyState[myChar] = true;
+  const btn = document.getElementById('btn-ready');
+  btn.disabled = true;
+  btn.innerText = '⏳ Rakip Bekleniyor...';
+  updateReadyPills();
+
+  if (mode === 'bot') {
+    checkBothReady();
+  } else if (mode === 'host') {
+    syncReadyUI();
+    checkBothReady();
+  } else if (mode === 'guest' && conn && conn.open) {
+    conn.send({ type: 'ready', char: myChar });
+  }
+}
+
+function updateReadyPills() {
+  const pH = document.getElementById('pill-hamsi');
+  const pP = document.getElementById('pill-papagan');
+  pH.classList.toggle('ok', readyState.hamsi);
+  pP.classList.toggle('ok', readyState.papagan);
+  pH.innerText = readyState.hamsi ? '🐟 crazy_fadime: HAZIR! ✅' : '🐟 crazy_fadime: Bekleniyor...';
+  pP.innerText = readyState.papagan ? '🦜 cicikuss: HAZIR! ✅' : '🦜 cicikuss: Bekleniyor...';
+}
+
+function syncReadyUI() {
+  updateReadyPills();
+  if (conn && conn.open) {
+    conn.send({ type: 'ready_sync', readyState });
+  }
+}
+
+function checkBothReady() {
+  if (readyState.hamsi && readyState.papagan) {
+    if (mode === 'host' && conn && conn.open) {
+      conn.send({ type: 'start_countdown' });
+    }
+    runCountdown(true);
+  }
+}
+
+function runCountdown(isAuthority) {
+  document.getElementById('ready-overlay').style.display = 'none';
+  document.getElementById('banner').style.display = 'none';
+  gamePhase = 'countdown';
+
+  const cdEl = document.getElementById('countdown-text');
+  cdEl.style.display = 'block';
+  const steps = ['3', '2', '1', 'DÖVÜŞ!'];
+  let idx = 0;
+
+  function showStep() {
+    cdEl.innerText = steps[idx];
+    if (idx < 3) {
+      playSound('beep');
+    } else {
+      playSound('go');
+    }
+    idx++;
+    if (idx < steps.length) {
+      setTimeout(showStep, 750);
+    } else {
+      setTimeout(() => {
+        cdEl.style.display = 'none';
+        if (isAuthority || mode === 'guest') {
+          gamePhase = 'fighting';
+        }
+      }, 650);
+    }
+  }
+  showStep();
 }
 
 // --- RING VE FİZİK AYARLARI ---
 const canvas = document.getElementById('arena');
 const ctx = canvas.getContext('2d');
-let W = 800, H = 450;
+let W = 800, H = 400;
 
 function resizeCanvas() {
   const rect = canvas.parentElement.getBoundingClientRect();
-  canvas.width = rect.width * window.devicePixelRatio;
-  canvas.height = rect.height * window.devicePixelRatio;
-  W = rect.width;
-  H = rect.height;
+  W = Math.max(300, rect.width);
+  H = Math.max(200, rect.height);
+  canvas.width = W * window.devicePixelRatio;
+  canvas.height = H * window.devicePixelRatio;
   ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+  if (fighters) {
+    fighters.hamsi.y = Math.min(fighters.hamsi.y, FLOOR_Y());
+    fighters.papagan.y = Math.min(fighters.papagan.y, FLOOR_Y());
+  }
 }
 window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
+window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 200));
 
 const GRAVITY = 0.65;
-const FLOOR_Y = () => H * 0.78;
+const FLOOR_Y = () => H * 0.80;
 const RING_LEFT = () => W * 0.08;
 const RING_RIGHT = () => W * 0.92;
 
@@ -598,7 +816,6 @@ let callouts = [];
 let particles = [];
 let powerups = [];
 let powerupTimer = 0;
-let roundPause = false;
 let matchOver = false;
 
 let scores = { hamsi: 0, papagan: 0 };
@@ -623,8 +840,8 @@ function createFighter(type, x, facing) {
     atkAnim: 0,
     ultiAnim: 0,
     hurtAnim: 0,
-    speed: isHamsi ? 5.6 : 5.0,
-    jumpPower: isHamsi ? -14.2 : -14.8,
+    speed: isHamsi ? 5.8 : 5.2,
+    jumpPower: isHamsi ? -13.5 : -14.0,
     animTick: 0
   };
 }
@@ -637,14 +854,13 @@ let fighters = {
 let localInputs = { left: false, right: false, jump: false, atk: false, ulti: false };
 let remoteInputs = { left: false, right: false, jump: false, atk: false, ulti: false };
 
-function startMatch() {
-  document.getElementById('lobby').style.display = 'none';
-  scores = { hamsi: 0, papagan: 0 };
-  roundNum = 1;
-  isOvertime = false;
-  matchOver = false;
-  resetRound();
-  requestAnimationFrame(gameLoop);
+function resetPositionsOnly() {
+  fighters.hamsi = createFighter('hamsi', W * 0.26, 1);
+  fighters.papagan = createFighter('papagan', W * 0.74, -1);
+  powerups = [];
+  callouts = [];
+  particles = [];
+  updateHud();
 }
 
 function resetFullMatch() {
@@ -654,18 +870,8 @@ function resetFullMatch() {
   roundNum = 1;
   isOvertime = false;
   matchOver = false;
-  resetRound();
-}
-
-function resetRound() {
-  roundPause = false;
-  document.getElementById('banner').style.display = 'none';
-  fighters.hamsi = createFighter('hamsi', W * 0.25, 1);
-  fighters.papagan = createFighter('papagan', W * 0.75, -1);
-  powerups = [];
-  callouts = [];
-  particles = [];
-  updateHud();
+  resetPositionsOnly();
+  runCountdown(true);
 }
 
 // --- KONTROLLER ---
@@ -724,7 +930,6 @@ function stepFighter(f, opp, inp) {
   if (f.ultiAnim > 0) f.ultiAnim--;
   if (f.hurtAnim > 0) f.hurtAnim--;
 
-  // Yatay hareket
   if (inp.left) {
     f.vx = -f.speed;
     f.facing = -1;
@@ -735,24 +940,21 @@ function stepFighter(f, opp, inp) {
     f.vx *= 0.78;
   }
 
-  // Zıplama
   if (inp.jump && f.y >= FLOOR_Y() - 2) {
     f.vy = f.jumpPower;
     broadcastSfx('jump');
   }
 
-  // Normal Vuruş
   if (inp.atk && f.atkCooldown === 0) {
     f.atkCooldown = f.type === 'hamsi' ? 22 : 25;
     f.atkAnim = 12;
-    const range = f.type === 'hamsi' ? 92 : 85;
+    const range = f.type === 'hamsi' ? 96 : 88;
     const dx = opp.x - f.x;
     if (Math.abs(dx) < range && Math.abs(opp.y - f.y) < 75 && Math.sign(dx) === f.facing) {
       applyDamage(opp, f, f.type === 'hamsi' ? 11 : 10, 8 * f.facing);
     }
   }
 
-  // Özel Güç (Ulti)
   if (inp.ulti && f.ulti >= 100) {
     f.ulti = 0;
     f.ultiAnim = 28;
@@ -795,7 +997,6 @@ function stepFighter(f, opp, inp) {
     }
   }
 
-  // Fizik & Ring İpleri
   f.vy += GRAVITY;
   f.x += f.vx;
   f.y += f.vy;
@@ -832,13 +1033,13 @@ function applyDamage(target, attacker, dmg, knockback) {
   attacker.ulti = Math.min(100, attacker.ulti + (attacker.type === 'hamsi' ? 22 : 19));
   target.ulti = Math.min(100, target.ulti + 12);
 
-  if (target.hp <= 0 && !roundPause) {
+  if (target.hp <= 0 && gamePhase === 'fighting') {
     handleRoundEnd(attacker.type);
   }
 }
 
 function handleRoundEnd(winnerType) {
-  roundPause = true;
+  gamePhase = 'round_end';
   scores[winnerType]++;
   updateHud();
 
@@ -850,13 +1051,17 @@ function handleRoundEnd(winnerType) {
 
   banner.style.display = 'block';
 
-  // 3 olan kazanır, 2-2 olursa uzatma!
   if (scores.hamsi === 2 && scores.papagan === 2 && !isOvertime) {
     isOvertime = true;
     roundNum++;
     title.innerText = '🔥 2 - 2 UZATMA RAUNDU! 🔥';
-    sub.innerText = 'Altın Raunt! Bu raundu alan şampiyon olur!';
-    setTimeout(() => { if (!matchOver) resetRound(); }, 2600);
+    sub.innerText = 'Altın Raunt başlıyor!';
+    setTimeout(() => {
+      if (!matchOver) {
+        resetPositionsOnly();
+        runCountdown(true);
+      }
+    }, 2200);
   } else if (scores[winnerType] >= 3) {
     matchOver = true;
     title.innerText = `🏆 ŞAMPİYON: ${winnerName} 🏆`;
@@ -866,11 +1071,15 @@ function handleRoundEnd(winnerType) {
     roundNum++;
     title.innerText = `${winnerName} RAUNDU ALDI!`;
     sub.innerText = `Skor: ${scores.hamsi} - ${scores.papagan}`;
-    setTimeout(() => { if (!matchOver) resetRound(); }, 2200);
+    setTimeout(() => {
+      if (!matchOver) {
+        resetPositionsOnly();
+        runCountdown(true);
+      }
+    }, 1900);
   }
 }
 
-// --- SÜRPRİZ GÜÇLENDİRİCİLER ---
 function stepPowerups() {
   powerupTimer++;
   if (powerupTimer > 360 && powerups.length < 2) {
@@ -947,7 +1156,48 @@ function applyState(st) {
   updateHud();
 }
 
-// --- GERÇEKÇİ KARAKTER VE SMACKDOWN RİNG ÇİZİMLERİ ---
+// --- BOKS ELDİVENLİ KARAKTER VE RİNG ÇİZİMLERİ ---
+function drawBoxingGlove(x, y, angle, scale = 1) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.scale(scale, scale);
+
+  // Bilek bandajı
+  ctx.fillStyle = '#e2e8f0';
+  ctx.strokeStyle = '#1e1b4b';
+  ctx.lineWidth = 2.2;
+  ctx.fillRect(-12, -6, 9, 12);
+  ctx.strokeRect(-12, -6, 9, 12);
+
+  // Kırmızı boks eldiveni gövdesi
+  const gloveGrad = ctx.createRadialGradient(2, -3, 2, 2, 0, 14);
+  gloveGrad.addColorStop(0, '#ff6b6b');
+  gloveGrad.addColorStop(0.55, '#dc2626');
+  gloveGrad.addColorStop(1, '#7f1d1d');
+
+  ctx.fillStyle = gloveGrad;
+  ctx.beginPath();
+  ctx.ellipse(4, 0, 11, 9.5, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Başparmak
+  ctx.fillStyle = '#ef4444';
+  ctx.beginPath();
+  ctx.ellipse(1, -8, 6, 4.2, -0.4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Parlaklık
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  ctx.beginPath();
+  ctx.ellipse(5, -4, 4, 2, -0.3, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
+
 function drawRing() {
   const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
   bgGrad.addColorStop(0, '#090d16');
@@ -956,7 +1206,6 @@ function drawRing() {
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, W, H);
 
-  // Spot ışıkları
   ctx.save();
   ctx.globalAlpha = 0.14;
   ctx.fillStyle = '#38bdf8';
@@ -974,13 +1223,12 @@ function drawRing() {
   ctx.fill();
   ctx.restore();
 
-  // Seyirci silüetleri
   ctx.fillStyle = '#0f172a';
-  for (let x = 0; x < W; x += 26) {
-    const h = 22 + Math.sin(x * 0.3) * 8;
+  for (let x = 0; x < W; x += 28) {
+    const h = 20 + Math.sin(x * 0.3) * 7;
     ctx.beginPath();
-    ctx.arc(x + 12, FLOOR_Y() - 25, 11, 0, Math.PI * 2);
-    ctx.fillRect(x + 2, FLOOR_Y() - 20, 20, h);
+    ctx.arc(x + 12, FLOOR_Y() - 22, 10, 0, Math.PI * 2);
+    ctx.fillRect(x + 2, FLOOR_Y() - 18, 20, h);
     ctx.fill();
   }
 
@@ -988,23 +1236,20 @@ function drawRing() {
   const rr = RING_RIGHT();
   const fy = FLOOR_Y();
 
-  // Köşe direkleri
   ctx.fillStyle = '#475569';
-  ctx.fillRect(rl - 10, fy - 115, 12, 120);
-  ctx.fillRect(rr - 2, fy - 115, 12, 120);
+  ctx.fillRect(rl - 10, fy - 105, 12, 110);
+  ctx.fillRect(rr - 2, fy - 105, 12, 110);
 
-  // SmackDown mavi-kırmızı-beyaz halatlar
   const ropeColors = ['#2563eb', '#f8fafc', '#dc2626'];
-  [35, 68, 100].forEach((offset, idx) => {
+  [30, 60, 90].forEach((offset, idx) => {
     ctx.strokeStyle = ropeColors[idx];
-    ctx.lineWidth = 4;
+    ctx.lineWidth = 3.5;
     ctx.beginPath();
     ctx.moveTo(rl, fy - offset);
     ctx.lineTo(rr, fy - offset);
     ctx.stroke();
   });
 
-  // Ring minderi
   const matGrad = ctx.createLinearGradient(0, fy, 0, H);
   matGrad.addColorStop(0, '#1e3a8a');
   matGrad.addColorStop(0.25, '#1d4ed8');
@@ -1012,108 +1257,118 @@ function drawRing() {
   ctx.fillStyle = matGrad;
   ctx.fillRect(rl - 18, fy, rr - rl + 36, H - fy);
 
-  // Ortadaki SmackDown yazısı
   ctx.fillStyle = 'rgba(255,255,255,0.12)';
-  ctx.font = '900 18px sans-serif';
+  ctx.font = '900 16px sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('SMACKDOWN ARENA', W / 2, fy + 26);
+  ctx.fillText('SMACKDOWN ARENA', W / 2, fy + 22);
 }
 
+// crazy_fadime: Gri-gümüş gövde + parlak mavi/camgöbeği pullar ve kırmızı boks eldivenleri
 function drawCrazyFadime(f) {
   ctx.save();
-  ctx.translate(f.x, f.y - 32);
+  ctx.translate(f.x, f.y - 28);
 
-  // Zemin gölgesi
-  ctx.fillStyle = 'rgba(0,0,0,0.35)';
+  ctx.fillStyle = 'rgba(0,0,0,0.38)';
   ctx.beginPath();
-  ctx.ellipse(0, 32, 34, 7, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, 28, 36, 6, 0, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.scale(f.facing, 1);
   if (f.hurtAnim > 0) ctx.filter = 'brightness(1.8)';
-  if (f.ultiAnim > 0) ctx.rotate(Math.sin(f.ultiAnim * 0.9) * 0.45);
+  if (f.ultiAnim > 0) ctx.rotate(Math.sin(f.ultiAnim * 0.9) * 0.4);
 
-  const tailWag = Math.sin(f.animTick * 2.2) * (f.ultiAnim > 0 ? 18 : 7);
+  const tailWag = Math.sin(f.animTick * 2.3) * (f.ultiAnim > 0 ? 16 : 6);
 
-  // Çatallı kuyruk yüzgeci
+  // Kuyruk yüzgeci (koyu gri-mavi)
   ctx.fillStyle = '#334155';
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(-34, 0);
-  ctx.lineTo(-56, -15 + tailWag);
-  ctx.lineTo(-47, 0 + tailWag * 0.5);
-  ctx.lineTo(-56, 15 + tailWag);
+  ctx.lineTo(-55, -15 + tailWag);
+  ctx.lineTo(-46, tailWag * 0.4);
+  ctx.lineTo(-55, 15 + tailWag);
   ctx.closePath();
   ctx.fill();
+  ctx.stroke();
 
-  // Sırt yüzgeci
-  ctx.fillStyle = 'rgba(148, 163, 184, 0.75)';
+  // Sırt ve karın yüzgeçleri
+  ctx.fillStyle = '#64748b';
   ctx.beginPath();
   ctx.moveTo(-6, -15);
   ctx.lineTo(-16, -27);
-  ctx.lineTo(4, -15);
+  ctx.lineTo(5, -15);
+  ctx.closePath();
   ctx.fill();
+  ctx.stroke();
 
-  // Gerçekçi Hamsi Gövdesi
+  // Gövde: ağırlıklı gri-gümüş + parlak mavi/camgöbeği parıltı
   const bodyGrad = ctx.createLinearGradient(0, -18, 0, 18);
-  bodyGrad.addColorStop(0, '#0f2942');
-  bodyGrad.addColorStop(0.32, '#2563eb');
-  bodyGrad.addColorStop(0.48, '#e2e8f0');
-  bodyGrad.addColorStop(0.75, '#cbd5e1');
-  bodyGrad.addColorStop(1, '#f8fafc');
+  bodyGrad.addColorStop(0, '#475569');
+  bodyGrad.addColorStop(0.28, '#38bdf8');
+  bodyGrad.addColorStop(0.55, '#cbd5e1');
+  bodyGrad.addColorStop(0.85, '#94a3b8');
+  bodyGrad.addColorStop(1, '#f1f5f9');
 
   ctx.fillStyle = bodyGrad;
   ctx.beginPath();
   ctx.ellipse(0, 0, 38, 16, 0, 0, Math.PI * 2);
   ctx.fill();
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 2.2;
+  ctx.stroke();
 
-  // Pul dokusu
-  ctx.strokeStyle = 'rgba(15, 23, 42, 0.16)';
-  ctx.lineWidth = 1;
-  for (let sx = -20; sx <= 12; sx += 8) {
-    for (let sy = -8; sy <= 6; sy += 7) {
+  // Parlak mavi ve gümüş pullar
+  for (let sx = -22; sx <= 10; sx += 7.5) {
+    for (let sy = -8; sy <= 6; sy += 6.5) {
+      const shimmer = Math.sin(f.animTick * 0.8 + sx * 0.3 + sy);
+      ctx.strokeStyle = shimmer > 0.25 ? 'rgba(56, 189, 248, 0.85)' : 'rgba(226, 232, 240, 0.55)';
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.arc(sx, sy, 4, -Math.PI * 0.4, Math.PI * 0.4);
+      ctx.arc(sx, sy, 4, -Math.PI * 0.38, Math.PI * 0.38);
       ctx.stroke();
     }
   }
 
   // Solungaç kapağı
-  ctx.strokeStyle = '#1e293b';
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 2.2;
   ctx.beginPath();
-  ctx.arc(14, 1, 10, Math.PI * 0.65, Math.PI * 1.35);
+  ctx.arc(15, 1, 10, Math.PI * 0.65, Math.PI * 1.35);
   ctx.stroke();
 
-  // Göz
-  ctx.fillStyle = '#fef08a';
+  // Sinirli çatık kaşlı göz
+  ctx.fillStyle = '#f8fafc';
   ctx.beginPath();
-  ctx.arc(24, -4, 5.2, 0, Math.PI * 2);
+  ctx.arc(23, -4, 5.5, 0, Math.PI * 2);
   ctx.fill();
+  ctx.stroke();
+
   ctx.fillStyle = '#090d16';
   ctx.beginPath();
-  ctx.arc(25, -4, 2.7, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#fff';
-  ctx.beginPath();
-  ctx.arc(26, -5, 1, 0, Math.PI * 2);
+  ctx.arc(24.5, -3.5, 2.6, 0, Math.PI * 2);
   ctx.fill();
 
-  // Hamsi ağzı
-  ctx.strokeStyle = '#0f172a';
-  ctx.lineWidth = 2;
+  // Kalın sinirli kaş
+  ctx.strokeStyle = '#090d16';
+  ctx.lineWidth = 3.2;
+  ctx.beginPath();
+  ctx.moveTo(16, -10);
+  ctx.lineTo(29, -6);
+  ctx.stroke();
+
+  // Ağız
+  ctx.strokeStyle = '#090d16';
+  ctx.lineWidth = 2.2;
   ctx.beginPath();
   ctx.moveTo(37, 2);
-  ctx.lineTo(25, 5);
+  ctx.lineTo(24, 5);
   ctx.stroke();
 
-  // Karadeniz Keşanı / Bere
-  ctx.fillStyle = '#b91c1c';
-  ctx.beginPath();
-  ctx.ellipse(16, -14, 13, 6, -0.15, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#facc15';
-  ctx.lineWidth = 1.8;
-  ctx.stroke();
+  // Kırmızı Boks Eldivenleri (yumruk animasyonlu)
+  const punchExt = f.atkAnim > 0 ? 14 : Math.sin(f.animTick * 1.4) * 2.5;
+  drawBoxingGlove(8, 9, -0.25, 0.92);
+  drawBoxingGlove(22 + punchExt, 7, -0.1, 1.0);
 
   // Mısır Ekmeği Kalkanı
   if (f.shield > 0) {
@@ -1126,109 +1381,128 @@ function drawCrazyFadime(f) {
     ctx.setLineDash([]);
   }
 
-  // Kuyruk Kamçısı Su Girdabı Efekti
+  // Kuyruk Kamçısı Efekti
   if (f.ultiAnim > 0 || f.atkAnim > 0) {
     ctx.strokeStyle = '#38bdf8';
     ctx.lineWidth = f.ultiAnim > 0 ? 6 : 3;
     ctx.beginPath();
-    ctx.arc(15, 0, f.ultiAnim > 0 ? 65 : 44, -0.8, 0.8);
+    ctx.arc(20, 0, f.ultiAnim > 0 ? 66 : 44, -0.8, 0.8);
     ctx.stroke();
   }
 
   ctx.restore();
 }
 
+// cicikuss: Sarı ibikli, turuncu yanaklı, çatık kaşlı ve kırmızı boks eldivenli sultan papağanı
 function drawCicikuss(f) {
   ctx.save();
-  ctx.translate(f.x, f.y - 38);
+  ctx.translate(f.x, f.y - 34);
 
-  // Zemin gölgesi
-  ctx.fillStyle = 'rgba(0,0,0,0.35)';
+  ctx.fillStyle = 'rgba(0,0,0,0.38)';
   ctx.beginPath();
-  ctx.ellipse(0, 38, 28, 7, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, 34, 30, 6, 0, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.scale(f.facing, 1);
   if (f.hurtAnim > 0) ctx.filter = 'brightness(1.8)';
 
   // Uzun kuyruk tüyleri
-  ctx.fillStyle = '#cbd5e1';
+  ctx.fillStyle = '#475569';
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(-14, 14);
-  ctx.lineTo(-42, 42);
-  ctx.lineTo(-26, 44);
-  ctx.lineTo(-8, 20);
+  ctx.moveTo(-15, 12);
+  ctx.lineTo(-44, 34);
+  ctx.lineTo(-30, 36);
+  ctx.lineTo(-10, 17);
   ctx.closePath();
   ctx.fill();
+  ctx.stroke();
 
-  // Gövde
-  const bodyGrad = ctx.createLinearGradient(-15, -20, 15, 25);
-  bodyGrad.addColorStop(0, '#fef9c3');
-  bodyGrad.addColorStop(0.55, '#e2e8f0');
-  bodyGrad.addColorStop(1, '#94a3b8');
+  // Gri-beyaz gövde
+  const bodyGrad = ctx.createLinearGradient(-15, -18, 15, 22);
+  bodyGrad.addColorStop(0, '#94a3b8');
+  bodyGrad.addColorStop(0.55, '#cbd5e1');
+  bodyGrad.addColorStop(1, '#64748b');
 
   ctx.fillStyle = bodyGrad;
   ctx.beginPath();
-  ctx.ellipse(-2, 4, 21, 27, -0.18, 0, Math.PI * 2);
+  ctx.ellipse(-2, 4, 21, 22, -0.22, 0, Math.PI * 2);
   ctx.fill();
+  ctx.stroke();
 
-  // Kafa
-  ctx.fillStyle = '#fef08a';
+  // Kanat tüyü detayı
+  const wingFlap = (f.atkAnim > 0 || f.ultiAnim > 0) ? -0.45 : 0;
+  ctx.save();
+  ctx.translate(-5, 2);
+  ctx.rotate(wingFlap);
+  ctx.fillStyle = '#475569';
   ctx.beginPath();
-  ctx.arc(8, -22, 15, 0, Math.PI * 2);
+  ctx.ellipse(-5, 5, 13, 8, -0.35, 0, Math.PI * 2);
   ctx.fill();
+  ctx.stroke();
+  ctx.restore();
 
-  // Sultan Papağanı İbiği
-  const crestLift = f.ultiAnim > 0 ? -12 : Math.sin(f.animTick) * 3;
-  ctx.strokeStyle = '#facc15';
-  ctx.lineWidth = 3;
+  // Sarı kafa
+  ctx.fillStyle = '#fde047';
+  ctx.beginPath();
+  ctx.arc(8, -19, 14.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Dikleşen Sarı İbik
+  const crestLift = f.ultiAnim > 0 ? -11 : Math.sin(f.animTick) * 2.5;
+  ctx.strokeStyle = '#eab308';
+  ctx.lineWidth = 3.2;
   [0, 5, 10].forEach((offset, idx) => {
     ctx.beginPath();
-    ctx.moveTo(6 - idx * 2, -35);
-    ctx.quadraticCurveTo(0 - idx * 4, -52 + crestLift, -12 - idx * 4, -56 + crestLift + offset * 0.4);
+    ctx.moveTo(6 - idx * 2, -32);
+    ctx.quadraticCurveTo(1 - idx * 4, -47 + crestLift, -10 - idx * 4, -50 + crestLift + offset * 0.35);
     ctx.stroke();
   });
 
-  // Turuncu Yanak Allığı
-  const cheekGrad = ctx.createRadialGradient(11, -19, 1, 11, -19, 7);
-  cheekGrad.addColorStop(0, '#ea580c');
-  cheekGrad.addColorStop(1, 'rgba(234, 88, 12, 0)');
+  // Turuncu yanak allığı
+  const cheekGrad = ctx.createRadialGradient(11, -16, 1, 11, -16, 6.5);
+  cheekGrad.addColorStop(0, '#f97316');
+  cheekGrad.addColorStop(1, 'rgba(249, 115, 22, 0)');
   ctx.fillStyle = cheekGrad;
   ctx.beginPath();
-  ctx.arc(11, -19, 7, 0, Math.PI * 2);
+  ctx.arc(11, -16, 6.5, 0, Math.PI * 2);
   ctx.fill();
 
-  // Göz
-  ctx.fillStyle = '#090d16';
-  ctx.beginPath();
-  ctx.arc(15, -24, 3.2, 0, Math.PI * 2);
-  ctx.fill();
+  // Sinirli göz ve çatık kaş
   ctx.fillStyle = '#fff';
   ctx.beginPath();
-  ctx.arc(16, -25, 1.1, 0, Math.PI * 2);
+  ctx.arc(15, -21, 4.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#090d16';
+  ctx.beginPath();
+  ctx.arc(16.5, -20.5, 2.2, 0, Math.PI * 2);
   ctx.fill();
 
-  // Kıvrık Keratin Gaga
-  ctx.fillStyle = '#64748b';
+  ctx.strokeStyle = '#090d16';
+  ctx.lineWidth = 2.8;
   ctx.beginPath();
-  ctx.moveTo(21, -23);
-  ctx.quadraticCurveTo(31, -22, 27, -12);
-  ctx.lineTo(20, -16);
+  ctx.moveTo(9, -26);
+  ctx.lineTo(21, -22);
+  ctx.stroke();
+
+  // Kıvrık gaga
+  ctx.fillStyle = '#94a3b8';
+  ctx.beginPath();
+  ctx.moveTo(21, -20);
+  ctx.quadraticCurveTo(30, -18, 25, -10);
+  ctx.lineTo(19, -14);
   ctx.closePath();
   ctx.fill();
+  ctx.stroke();
 
-  // Kanat
-  const flap = (f.atkAnim > 0 || f.ultiAnim > 0) ? Math.sin(f.animTick * 5) * 0.9 - 0.5 : 0;
-  ctx.save();
-  ctx.translate(-4, -2);
-  ctx.rotate(flap);
-  ctx.fillStyle = '#64748b';
-  ctx.beginPath();
-  ctx.ellipse(-6, 8, 11, 22, 0.25, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#f8fafc';
-  ctx.fillRect(-13, 2, 4, 18);
-  ctx.restore();
+  // Kırmızı Boks Eldivenleri
+  const punchExt = f.atkAnim > 0 ? 14 : Math.sin(f.animTick * 1.4) * 2.5;
+  drawBoxingGlove(7, 8, -0.2, 0.92);
+  drawBoxingGlove(21 + punchExt, 6, -0.05, 1.0);
 
   // Mısır Ekmeği Kalkanı
   if (f.shield > 0) {
@@ -1247,7 +1521,7 @@ function drawCicikuss(f) {
     ctx.lineWidth = 3;
     [35, 55, 75].forEach(r => {
       ctx.beginPath();
-      ctx.arc(24, -18, r, -0.6, 0.6);
+      ctx.arc(24, -16, r, -0.6, 0.6);
       ctx.stroke();
     });
   }
@@ -1259,7 +1533,7 @@ function drawPowerups() {
   powerups.forEach(p => {
     ctx.save();
     ctx.translate(p.x, p.y);
-    ctx.font = '26px sans-serif';
+    ctx.font = '24px sans-serif';
     ctx.textAlign = 'center';
     const icon = p.kind === 'corn' ? '🌽' : p.kind === 'seed' ? '🌻' : '🫖';
     ctx.fillText(icon, 0, 0);
@@ -1285,7 +1559,7 @@ function drawEffects() {
     c.y -= 0.7;
     c.life--;
     ctx.save();
-    ctx.font = '900 18px sans-serif';
+    ctx.font = '900 17px sans-serif';
     ctx.textAlign = 'center';
     ctx.fillStyle = '#000';
     ctx.fillText(c.text, c.x + 2, c.y + 2);
@@ -1298,7 +1572,7 @@ function drawEffects() {
 
 // --- ANA DÖNGÜ ---
 function gameLoop() {
-  if (!roundPause && !matchOver) {
+  if (gamePhase === 'fighting' && !matchOver) {
     if (mode === 'bot') {
       const pInp = localInputs;
       const bInp = getBotInputs();
